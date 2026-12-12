@@ -1,12 +1,13 @@
 import { REGEX } from '../../constants/regex.constants.js';
+import { PASSWORD } from '../../constants/passwordLength.constant.js';
 import { ERROR_DICTIONARY } from '../../errors/error.dictionary.js';
 import { createError } from '../../errors/createError.js';
-import { validateBirthDate } from '../validateBirthDate.js'
+import { createFieldError } from '../../errors/createFieldError.js';
+import { validateBirthDate } from '../validateBirthDate.js';
 import { requiredFields } from './common/requiredFilds.js';
 import { validatePassword } from './validatePassword.js';
 import { calculateAge } from '../../utils/calculateAge.js';
 import { validateCountry } from './common/validateCountry.js';
-
 
 // Normalizar cadenas de texto.
 const clean = (value) => typeof value === 'string' ? value.trim() : '';
@@ -14,111 +15,152 @@ const clean = (value) => typeof value === 'string' ? value.trim() : '';
 // Validar longitud de nombres.
 const isValidName = (value) => value.length >= 2 && value.length <= 50;
 
+// Construir errores de campo desde errores operacionales.
+const fieldErrorFromOperational = (error, params = {}) => {
+    if (!error?.isOperational) throw error;
+
+    const definition = ERROR_DICTIONARY[error.code];
+    if (!definition) throw error;
+
+    return createFieldError(definition, params);
+};
+
 export const validateCreateUser = (data = {}) => {
 
-    // 1. Comprobar que recibimos un objeto válido.
+    // 1. Validar objeto de entrada.
     if (data === null || typeof data !== 'object' || Array.isArray(data)) {
         throw createError(ERROR_DICTIONARY.INVALID_USER_DATA);
     }
 
-    // Campos obligatorios para el registro tradicional.
+    // 2. Identificar campos obligatorios.
     const requiredData = ['first_name', 'last_name', 'email', 'birthDate', 'password'];
-
-    // Identificar campos ausentes o vacíos.
     const missingFields = requiredFields(data, requiredData);
+    const errors = {};
 
-    // Construir el objeto de errores.
-    const errors = Object.fromEntries(missingFields.map((field) => [field, `El campo ${field} es obligatorio`]));
+    for (const field of missingFields) {
+        const definition = field === 'password'
+            ? ERROR_DICTIONARY.REQUIRED_PASSWORD
+            : field === 'birthDate'
+                ? ERROR_DICTIONARY.BIRTH_DATE_REQUIRED
+                : ERROR_DICTIONARY.REQUIRED_FIELD;
 
-    // 3. Normalizar datos.
+        errors[field] = createFieldError(definition, { field });
+    }
+
+    // 3. Normalizar datos personales.
     const first_name = clean(data.first_name);
     const last_name = clean(data.last_name);
     const email = clean(data.email).toLowerCase();
     const phone = clean(data.phone);
 
     // 4. Validar nombre.
-    if (!errors.first_name && (!REGEX.first_name.test(first_name) || !isValidName(first_name))) {
-        errors.first_name = ERROR_DICTIONARY.INVALID_FIRST_NAME.message;
+    if (!errors.first_name) {
+        const validName = typeof data.first_name === 'string' &&
+            REGEX.first_name.test(first_name) &&
+            isValidName(first_name);
+
+        if (!validName) {
+            errors.first_name = createFieldError(
+                ERROR_DICTIONARY.INVALID_FIRST_NAME,
+                { min: 2, max: 50 }
+            );
+        }
     }
 
     // 5. Validar apellido.
-    if (!errors.last_name && (!REGEX.last_name.test(last_name) || !isValidName(last_name))) {
-        errors.last_name = ERROR_DICTIONARY.INVALID_LAST_NAME.message;
+    if (!errors.last_name) {
+        const validLastName = typeof data.last_name === 'string' &&
+            REGEX.last_name.test(last_name) &&
+            isValidName(last_name);
+
+        if (!validLastName) {
+            errors.last_name = createFieldError(
+                ERROR_DICTIONARY.INVALID_LAST_NAME,
+                { min: 2, max: 50 }
+            );
+        }
     }
 
-    // 6. Validar email.
-    if (!errors.email && !REGEX.email.test(email)) {
-        errors.email = ERROR_DICTIONARY.INVALID_EMAIL.message;
+    // 6. Validar correo electrónico.
+    if (!errors.email) {
+        const validEmail = typeof data.email === 'string' && REGEX.email.test(email);
+
+        if (!validEmail) {
+            errors.email = createFieldError(ERROR_DICTIONARY.INVALID_EMAIL);
+        }
     }
 
     // 7. Validar contraseña.
     let validatedPassword;
 
-    try {
-        validatedPassword = validatePassword(data.password);
-    } catch (error) {
-        if (!error.isOperational) {
-            throw error;
-        }
+    if (!errors.password) {
+        try {
+            validatedPassword = validatePassword(data.password);
+        } catch (error) {
+            const params = {};
 
-        errors.password = error.message;
+            switch (error.code) {
+                case 'PASSWORD_TOO_SHORT':
+                    params.min = PASSWORD.PASSWORD_MIN_LENGTH;
+                    break;
+                case 'PASSWORD_TOO_LONG':
+                    params.max = PASSWORD.PASSWORD_MAX_LENGTH;
+                    break;
+                case 'PASSWORD_TOO_MANY_BYTES':
+                    params.maxBytes = 72;
+                    break;
+                default:
+                    break;
+            }
+
+            errors.password = fieldErrorFromOperational(error, params);
+        }
     }
 
-    // Validar teléfono (opcional).
+    // 8. Validar teléfono opcional.
     if (data.phone !== undefined) {
+        const validPhone = typeof data.phone === 'string' &&
+            (phone === '' || REGEX.phone.test(phone));
 
-        if (
-            typeof data.phone !== 'string' ||
-            (phone !== '' && !REGEX.phone.test(phone))
-        ) {
-            errors.phone = ERROR_DICTIONARY.INVALID_PHONE.message;
+        if (!validPhone) {
+            errors.phone = createFieldError(ERROR_DICTIONARY.INVALID_PHONE);
         }
-
     }
 
     // 9. Validar país opcional.
     let country;
 
     try {
-
         country = validateCountry(data.country);
-
     } catch (error) {
-
-        if (!error.isOperational) {
-            throw error;
-        }
-
-        errors.code = error.code;
-        errors.country = error.message;
-
+        errors.country = fieldErrorFromOperational(error);
     }
 
-    // 10. Validar fecha de nacimiento.
+    // 10. Validar fecha de nacimiento y edad.
     let normalizedBirthDate;
 
     if (!errors.birthDate) {
         try {
             normalizedBirthDate = validateBirthDate(data.birthDate);
-
             const age = calculateAge(normalizedBirthDate);
 
             if (age < 18 || age > 120) {
-                errors.birthDate = ERROR_DICTIONARY.INVALID_AGE.message;
+                errors.birthDate = createFieldError(
+                    ERROR_DICTIONARY.INVALID_AGE,
+                    { min: 18, max: 120 }
+                );
             }
-
         } catch (error) {
-            if (!error.isOperational) {
-                throw error;
-            }
-
-            errors.birthDate = error.message;
+            errors.birthDate = fieldErrorFromOperational(error);
         }
     }
 
     // 11. Lanzar errores acumulados.
     if (Object.keys(errors).length > 0) {
-        throw createError({ ...ERROR_DICTIONARY.INVALID_USER_DATA, details: errors });
+        throw createError({
+            ...ERROR_DICTIONARY.INVALID_USER_DATA,
+            details: errors
+        });
     }
 
     // 12. Devolver datos normalizados.
@@ -127,7 +169,7 @@ export const validateCreateUser = (data = {}) => {
         last_name,
         email,
         birthDate: normalizedBirthDate,
-        phone: phone || undefined,
+        ...(phone !== '' && { phone }),
         ...(country !== undefined && { country }),
         password: validatedPassword
     };

@@ -1,71 +1,87 @@
+/**
+ * ============================================================
+ * ONLINE SCHOOL - ERROR DICTIONARY
+ * ============================================================
+ *
+ * Diccionario centralizado de errores de la aplicación.
+ *
+ * Cada error contiene:
+ *
+ * code:
+ *   Identificador estable del error.
+ *   El frontend puede utilizarlo para traducir mensajes.
+ *
+ * statusCode:
+ *   Código HTTP correspondiente al error.
+ *
+ * message:
+ *   Mensaje predeterminado en español.
+ *
+ * IMPORTANTE:
+ *
+ * No cambiar los códigos sin actualizar también los
+ * servicios, validadores, pruebas y frontend.
+ *
+ * Los mensajes pueden modificarse sin afectar los códigos.
+ * ============================================================
+ */
+
 export const ERROR_DICTIONARY = Object.freeze({
+
+    // ========================================================
+    // 1. ERRORES GENERALES
+    // ========================================================
 
     INVALID_DATA: {
         code: 'INVALID_DATA',
         statusCode: 400,
-        message: 'Los datos proporcionados son inválidos'
+        message: 'Los datos proporcionados son inválidos.'
     },
 
     INVALID_ID: {
         code: 'INVALID_ID',
         statusCode: 400,
-        message: 'El identificador proporcionado es inválido'
-    },
-
-    USER_NOT_FOUND: {
-        code: 'USER_NOT_FOUND',
-        statusCode: 404,
-        message: 'Usuario no encontrado'
-    },
-
-    USER_ALREADY_EXISTS: {
-        code: 'USER_ALREADY_EXISTS',
-        statusCode: 409,
-        message: 'El usuario ya existe'
-    },
-
-    //VALIDAR FECHA DE NACIMIENTO
-
-    INVALID_BIRTH_DATE_TYPE: {
-        code: 'INVALID_BIRTH_DATE_TYPE',
-        statusCode: 400,
-        message: 'El tipo de dato de la fecha de nacimiento no es valida.'
-    },
-
-    INVALID_BIRTH_DATE: {
-        code: 'INVALID_BIRTH_DATE',
-        statusCode: 400,
-        message: 'La fecha de nacimiento no es válida.'
-    },
-
-    INVALID_AGE: {
-        code: 'INVALID_AGE',
-        statusCode: 400,
-        message: 'Debes tener entre 18 y 120 años para registrarte.'
-    },
-
-    INVALID_DATE_FORMAT: {
-        code: 'INVALID_DATE_FORMAT',
-        statusCode: 400,
-        message: 'La fecha debe tener el formato YYYY-MM-DD.'
-    },
-
-    INVALID_REFERENCE_DATE: {
-        code: 'INVALID_REFERENCE_DATE',
-        statusCode: 500,
-        message: 'La fecha actual no es válida.'
-    },
-
-    BIRTH_DATE_REQUIRED: {
-        code: 'BIRTH_DATE_REQUIRED',
-        statusCode: 400,
-        message: 'La fecha de nacimiento es obligatoria.'
+        message: 'El identificador proporcionado es inválido.'
     },
 
     REQUIRED_FIELD: {
         code: 'REQUIRED_FIELD',
         statusCode: 400,
         message: 'El campo es obligatorio.'
+    },
+
+    ROUTE_NOT_FOUND: {
+        code: 'ROUTE_NOT_FOUND',
+        statusCode: 404,
+        message: 'Ruta no encontrada.'
+    },
+
+    INTERNAL_SERVER_ERROR: {
+        code: 'INTERNAL_SERVER_ERROR',
+        statusCode: 500,
+        message: 'Ha ocurrido un error interno en el servidor. Inténtalo de nuevo más tarde.'
+    },
+
+    // ========================================================
+    // 2. USUARIOS
+    // ========================================================
+
+    USER_NOT_FOUND: {
+        code: 'USER_NOT_FOUND',
+        statusCode: 404,
+        message: 'Usuario no encontrado.'
+    },
+
+    USER_ALREADY_EXISTS: {
+        code: 'USER_ALREADY_EXISTS',
+        statusCode: 409,
+        message: 'El usuario ya existe.'
+    },
+
+    INVALID_USER_DATA: {
+        code: 'INVALID_USER_DATA',
+        statusCode: 400,
+        message: 'Los datos proporcionados para registrar el usuario no son válidos.'
     },
 
     INVALID_FIRST_NAME: {
@@ -98,25 +114,49 @@ export const ERROR_DICTIONARY = Object.freeze({
         message: 'Selecciona un país válido de la lista de países y territorios disponibles.'
     },
 
-    INVALID_USER_DATA: {
-        code: 'INVALID_USER_DATA',
+    // ========================================================
+    // 3. FECHA DE NACIMIENTO Y EDAD
+    // ========================================================
+
+    BIRTH_DATE_REQUIRED: {
+        code: 'BIRTH_DATE_REQUIRED',
         statusCode: 400,
-        message: 'Los datos proporcionados para registrar el usuario no son válidos.'
+        message: 'La fecha de nacimiento es obligatoria.'
     },
 
-    INTERNAL_SERVER_ERROR: {
-        code: 'INTERNAL_SERVER_ERROR',
+    INVALID_BIRTH_DATE_TYPE: {
+        code: 'INVALID_BIRTH_DATE_TYPE',
+        statusCode: 400,
+        message: 'El tipo de dato de la fecha de nacimiento no es válido.'
+    },
+
+    INVALID_BIRTH_DATE: {
+        code: 'INVALID_BIRTH_DATE',
+        statusCode: 400,
+        message: 'La fecha de nacimiento no es válida.'
+    },
+
+    INVALID_DATE_FORMAT: {
+        code: 'INVALID_DATE_FORMAT',
+        statusCode: 400,
+        message: 'La fecha debe tener el formato YYYY-MM-DD.'
+    },
+
+    INVALID_AGE: {
+        code: 'INVALID_AGE',
+        statusCode: 400,
+        message: 'Debes tener entre 18 y 120 años para registrarte.'
+    },
+
+    INVALID_REFERENCE_DATE: {
+        code: 'INVALID_REFERENCE_DATE',
         statusCode: 500,
-        message: 'Ha ocurrido un error interno en el servidor. Inténtalo de nuevo más tarde.'
+        message: 'La fecha actual no es válida.'
     },
 
-    // CONTRASEÑAS
-
-    PASSWORD_TOO_MANY_BYTES: {
-        code: 'PASSWORD_TOO_MANY_BYTES',
-        statusCode: 400,
-        message: 'La contraseña supera el tamaño máximo permitido de 72 bytes.'
-    },
+    // ========================================================
+    // 4. CONTRASEÑAS
+    // ========================================================
 
     REQUIRED_PASSWORD: {
         code: 'REQUIRED_PASSWORD',
@@ -142,6 +182,12 @@ export const ERROR_DICTIONARY = Object.freeze({
         message: 'La contraseña no puede superar los 64 caracteres.'
     },
 
+    PASSWORD_TOO_MANY_BYTES: {
+        code: 'PASSWORD_TOO_MANY_BYTES',
+        statusCode: 400,
+        message: 'La contraseña supera el tamaño máximo permitido de 72 bytes.'
+    },
+
     PASSWORD_REQUIRES_LETTER: {
         code: 'PASSWORD_REQUIRES_LETTER',
         statusCode: 400,
@@ -154,34 +200,32 @@ export const ERROR_DICTIONARY = Object.freeze({
         message: 'La contraseña no cumple con los requisitos de seguridad.'
     },
 
-    INVALID_CREDENTIALS: {
-        code: 'INVALID_CREDENTIALS',
-        statusCode: 401,
-        message: 'El correo electrónico o la contraseña son incorrectos.'
-    },
-
     PASSWORD_HASH_ERROR: {
         code: 'PASSWORD_HASH_ERROR',
         statusCode: 500,
         message: 'No fue posible procesar las credenciales.'
     },
 
-    INVALID_GOOGLE_TOKEN: {
-        code: 'INVALID_GOOGLE_TOKEN',
-        statusCode: 401,
-        message: 'La autenticación con Google no es válida o ha expirado.'
+    // ========================================================
+    // 5. AUTENTICACIÓN LOCAL
+    // ========================================================
+
+    INVALID_LOGIN_DATA: {
+        code: 'INVALID_LOGIN_DATA',
+        statusCode: 400,
+        message: 'Los datos proporcionados para iniciar sesión no son válidos.'
     },
 
-    GOOGLE_ACCOUNT_NOT_LINKED: {
-        code: 'GOOGLE_ACCOUNT_NOT_LINKED',
-        statusCode: 409,
-        message: 'Esta cuenta de Google todavía no está vinculada. Inicia sesión con tu método habitual para vincularla.'
+    INVALID_CREDENTIALS: {
+        code: 'INVALID_CREDENTIALS',
+        statusCode: 401,
+        message: 'Correo electrónico o contraseña incorrectos.'
     },
 
     ACCOUNT_DISABLED: {
         code: 'ACCOUNT_DISABLED',
         statusCode: 403,
-        message: 'Esta cuenta se encuentra desactivada.'
+        message: 'La cuenta se encuentra desactivada.'
     },
 
     UNAUTHORIZED: {
@@ -190,23 +234,9 @@ export const ERROR_DICTIONARY = Object.freeze({
         message: 'No se pudo autenticar al usuario.'
     },
 
-    INVALID_LOGIN_DATA: {
-        code: 'INVALID_LOGIN_DATA',
-        statusCode: 400,
-        message: 'Los datos proporcionados para iniciar sesión no son válidos.'
-    },
-
-    INVALID_PASSWORD_TYPE: {
-        code: 'INVALID_PASSWORD_TYPE',
-        statusCode: 400,
-        message: 'La contraseña debe ser una cadena de texto.'
-    },
-
-    INVALID_CREDENTIALS: {
-        code: 'INVALID_CREDENTIALS',
-        statusCode: 401,
-        message: 'Correo electrónico o contraseña incorrectos.'
-    },
+    // ========================================================
+    // 6. JWT Y PROTECCIÓN DE RUTAS
+    // ========================================================
 
     MISSING_AUTH_TOKEN: {
         code: 'MISSING_AUTH_TOKEN',
@@ -220,10 +250,32 @@ export const ERROR_DICTIONARY = Object.freeze({
         message: 'El token de autenticación es inválido o ha expirado.'
     },
 
-    ACCOUNT_DISABLED: {
-        code: 'ACCOUNT_DISABLED',
-        statusCode: 403,
-        message: 'La cuenta se encuentra desactivada.'
+    // ========================================================
+    // 7. GOOGLE AUTHENTICATION
+    // ========================================================
+
+    INVALID_GOOGLE_TOKEN: {
+        code: 'INVALID_GOOGLE_TOKEN',
+        statusCode: 401,
+        message: 'La autenticación con Google no es válida o ha expirado.'
+    },
+
+    GOOGLE_ACCOUNT_NOT_LINKED: {
+        code: 'GOOGLE_ACCOUNT_NOT_LINKED',
+        statusCode: 409,
+        message: 'Esta cuenta de Google todavía no está vinculada. Inicia sesión con tu método habitual para vincularla.'
+    },
+
+    GOOGLE_ALREADY_LINKED: {
+        code: 'GOOGLE_ALREADY_LINKED',
+        statusCode: 409,
+        message: 'Esta cuenta ya tiene una identidad Google vinculada.'
+    },
+
+    GOOGLE_IDENTITY_CONFLICT: {
+        code: 'GOOGLE_IDENTITY_CONFLICT',
+        statusCode: 409,
+        message: 'No es posible vincular esta identidad Google.'
     },
 
     INVALID_LINK_DATA: {
@@ -238,17 +290,9 @@ export const ERROR_DICTIONARY = Object.freeze({
         message: 'Debes confirmar tu identidad antes de vincular Google.'
     },
 
-    GOOGLE_ALREADY_LINKED: {
-        code: 'GOOGLE_ALREADY_LINKED',
-        statusCode: 409,
-        message: 'Esta cuenta ya tiene una identidad Google vinculada.'
-    },
-
-    GOOGLE_IDENTITY_CONFLICT: {
-        code: 'GOOGLE_IDENTITY_CONFLICT',
-        statusCode: 409,
-        message: 'No es posible vincular esta identidad Google.'
-    },
+    // ========================================================
+    // 8. REGISTRO MEDIANTE GOOGLE
+    // ========================================================
 
     INVALID_GOOGLE_REGISTRATION_DATA: {
         code: 'INVALID_GOOGLE_REGISTRATION_DATA',
@@ -266,12 +310,6 @@ export const ERROR_DICTIONARY = Object.freeze({
         code: 'GOOGLE_ACCOUNT_ALREADY_EXISTS',
         statusCode: 409,
         message: 'Esta cuenta de Google ya está registrada. Inicia sesión.'
-    },
-
-    ROUTE_NOT_FOUND: {
-        code: 'ROUTE_NOT_FOUND',
-        statusCode: 404,
-        message: 'Ruta no encontrada'
     }
 
 });
