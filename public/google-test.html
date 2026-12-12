@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Online School - Google Login Test</title>
+
+    <script src="https://accounts.google.com/gsi/client" async defer>
+    </script>
+</head>
+
+<style>
+    body {
+        background-color: #757575;
+    }
+</style>
+
+<body>
+
+    <h1>Online School</h1>
+
+    <p>Prueba de autenticación con Google</p>
+
+    <div id="g_id_onload" data-client_id="1063474791249-5e4favhpohki23dkjccvfhurrqbjno5i.apps.googleusercontent.com"
+        data-callback="handleCredentialResponse">
+    </div>
+
+    <div class="g_id_signin" data-type="standard">
+    </div>
+
+    <script>
+        async function handleCredentialResponse(response) {
+
+            const idToken = response.credential;
+
+            // Guardar temporalmente el token para pruebas locales.
+            window.googleTestToken = idToken;
+
+            console.log('Token de Google recibido:', {
+                exists: typeof idToken === 'string',
+                length: idToken?.length
+            });
+
+            // Continuar con la autenticación.
+            const request = await fetch('/api/auth/google', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    idToken
+                })
+            });
+
+            const data = await request.json();
+
+            console.log('Estado HTTP:', request.status);
+            console.log('Respuesta del backend:', {
+                status: data.status,
+                code: data.code,
+                message: data.message
+            });
+        }
+    </script>
+
+</body>
+
+</html>
