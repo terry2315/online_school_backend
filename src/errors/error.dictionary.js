@@ -95,7 +95,7 @@ export const ERROR_DICTIONARY = Object.freeze({
     INVALID_COUNTRY: {
         code: 'INVALID_COUNTRY',
         statusCode: 400,
-        message: 'El país debe representarse mediante un código ISO de dos letras, por ejemplo: US, VE o CO.'
+        message: 'Selecciona un país válido de la lista de países y territorios disponibles.'
     },
 
     INVALID_USER_DATA: {

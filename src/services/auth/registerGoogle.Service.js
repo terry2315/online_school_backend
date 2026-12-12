@@ -77,7 +77,10 @@ export const registerGoogleService = async (data) => {
         last_name: validatedData.last_name,
         birthDate: validatedData.birthDate,
         email,
-        emailVerified: true
+        emailVerified: true,
+        ...(validatedData.country !== undefined && {
+            country: validatedData.country
+        })
     };
 
     // 9. Iniciar una sesión de MongoDB.
@@ -118,7 +121,10 @@ export const registerGoogleService = async (data) => {
             last_name: createdUser.last_name,
             email: createdUser.email,
             emailVerified: createdUser.emailVerified,
-            role: createdUser.role
+            role: createdUser.role,
+            ...(createdUser.country !== undefined && {
+                country: createdUser.country
+            })
         };
 
         // 13. Devolver el resultado.

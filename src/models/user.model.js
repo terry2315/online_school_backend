@@ -1,6 +1,8 @@
 import mongoose from 'mongoose';
 import { ROLES } from '../constants/roles.constants.js';
 import { calculateAge } from '../utils/calculateAge.js';
+import { REGEX } from '../constants/regex.constants.js';
+import { isValidCountry } from '../utils/isValidCountry.js';
 
 const User = new mongoose.Schema(
 
@@ -62,9 +64,42 @@ const User = new mongoose.Schema(
 
         country: {
             type: String,
+
+            required: false,
+
             trim: true,
+
             uppercase: true,
-            match: [/^[A-Z]{2}$/, 'El país debe tener un código ISO de dos letras.'],
+
+            validate: {
+                validator: function (value) {
+
+                    // Campo opcional.
+                    if (value === undefined) {
+                        return true;
+                    }
+
+                    // Rechazar null y otros tipos.
+                    if (typeof value !== 'string') {
+                        return false;
+                    }
+
+                    // No almacenar cadenas vacías.
+                    if (value.trim() === '') {
+                        return false;
+                    }
+
+                    // Verificar formato Alpha-2.
+                    if (!REGEX.country.test(value)) {
+                        return false;
+                    }
+
+                    // Verificar existencia en el catálogo ISO.
+                    return isValidCountry(value);
+                },
+
+                message: 'El país debe ser un código ISO Alpha-2 válido.'
+            }
         },
 
         role: {
