@@ -1,8 +1,8 @@
-import { userRepository } from "../../repositories/user.repository.js";
-import { authIdentityRepository } from "../../repositories/authIdentity.repository.js";
-import { verifyGoogleToken } from "../../utils/verifyToken.js";
-import { passwordCompare } from "../../utils/passwordHash.js";
-import { AUTH_PROVIDERS } from "../../constants/authProviders.constants.js";
+import { userRepository } from "../../repositories/user/user.repository.js";
+import { authIdentityRepository } from "../../repositories/auth/authIdentity.repository.js";
+import { verifyGoogleToken } from '../../utils/security/verifyToken.js';
+import { passwordCompare } from "../../utils/security/passwordHash.js";
+import { AUTH_PROVIDERS } from "../../constants/auth/authProviders.constants.js";
 import { createError } from "../../errors/createError.js";
 import { ERROR_DICTIONARY } from "../../errors/error.dictionary.js";
 

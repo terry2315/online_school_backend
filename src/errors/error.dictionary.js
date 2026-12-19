@@ -310,6 +310,183 @@ export const ERROR_DICTIONARY = Object.freeze({
         code: 'GOOGLE_ACCOUNT_ALREADY_EXISTS',
         statusCode: 409,
         message: 'Esta cuenta de Google ya está registrada. Inicia sesión.'
-    }
+    },
+
+    CSRF_ORIGIN_FORBIDDEN: {
+        code: 'CSRF_ORIGIN_FORBIDDEN',
+        statusCode: 403,
+        message: 'El origen de la solicitud no está autorizado.'
+    },
+
+    CSRF_TOKEN_MISSING: {
+        code: 'CSRF_TOKEN_MISSING',
+        statusCode: 403,
+        message: 'Debes proporcionar un token CSRF para realizar esta operación.'
+    },
+    CSRF_TOKEN_INVALID: {
+        code: 'CSRF_TOKEN_INVALID',
+        statusCode: 403,
+        message: 'El token CSRF es inválido o no corresponde a la sesión actual.'
+    },
+
+    COOKIE_AUTH_REQUIRED: {
+        code: 'COOKIE_AUTH_REQUIRED',
+        statusCode: 403,
+        message: 'Esta operación requiere una sesión autenticada mediante cookie.'
+    },
+
+    // ========================================================
+    // 9. DOCUMENTOS LEGALES Y CONSENTIMIENTO
+    // ========================================================
+
+    TERMS_ACCEPTANCE_REQUIRED: {
+        code: 'TERMS_ACCEPTANCE_REQUIRED',
+        statusCode: 400,
+        message: 'Debes aceptar los términos y condiciones.'
+    },
+
+    INVALID_TERMS_ACCEPTANCE: {
+        code: 'INVALID_TERMS_ACCEPTANCE',
+        statusCode: 400,
+        message: 'El valor de aceptación de los términos no es válido.'
+    },
+
+    TERMS_VERSION_REQUIRED: {
+        code: 'TERMS_VERSION_REQUIRED',
+        statusCode: 400,
+        message: 'Debes proporcionar la versión de los términos aceptados.'
+    },
+
+    TERMS_VERSION_OUTDATED: {
+        code: 'TERMS_VERSION_OUTDATED',
+        statusCode: 409,
+        message: 'Los términos y condiciones han sido actualizados.'
+    },
+
+    INVALID_LEGAL_DOCUMENT_DATA: {
+        code: 'INVALID_LEGAL_DOCUMENT_DATA',
+        statusCode: 400,
+        message: 'Los datos del documento legal no son válidos.'
+    },
+
+    INVALID_LEGAL_DOCUMENT_TYPE: {
+        code: 'INVALID_LEGAL_DOCUMENT_TYPE',
+        statusCode: 400,
+        message: 'El tipo de documento legal no es válido.'
+    },
+
+    INVALID_LEGAL_DOCUMENT_STATUS: {
+        code: 'INVALID_LEGAL_DOCUMENT_STATUS',
+        statusCode: 400,
+        message: 'El estado del documento legal no es válido.'
+    },
+
+    INVALID_LEGAL_CONTEXT: {
+        code: 'INVALID_LEGAL_CONTEXT',
+        statusCode: 400,
+        message: 'El contexto legal no es válido.'
+    },
+
+    INVALID_LEGAL_DOCUMENT_LANGUAGE: {
+        code: 'INVALID_LEGAL_DOCUMENT_LANGUAGE',
+        statusCode: 400,
+        message: 'El idioma del documento legal no está disponible.'
+    },
+
+    LEGAL_DOCUMENT_NOT_FOUND: {
+        code: 'LEGAL_DOCUMENT_NOT_FOUND',
+        statusCode: 404,
+        message: 'El documento legal solicitado no existe.'
+    },
+
+    LEGAL_DOCUMENT_NOT_AVAILABLE: {
+        code: 'LEGAL_DOCUMENT_NOT_AVAILABLE',
+        statusCode: 503,
+        message: 'El documento legal no está disponible temporalmente.'
+    },
+
+    // ========================================================
+    // 10. VERSIONADO DE DOCUMENTOS LEGALES
+    // ========================================================
+
+    INVALID_LEGAL_DOCUMENT_VERSION: {
+        code: 'INVALID_LEGAL_DOCUMENT_VERSION',
+        statusCode: 400,
+        message: 'La versión del documento legal no es válida.'
+    },
+
+    LEGAL_DOCUMENT_VERSION_ALREADY_EXISTS: {
+        code: 'LEGAL_DOCUMENT_VERSION_ALREADY_EXISTS',
+        statusCode: 409,
+        message: 'Esta versión del documento legal ya existe.'
+    },
+
+    LEGAL_DOCUMENT_VERSION_OUTDATED: {
+        code: 'LEGAL_DOCUMENT_VERSION_OUTDATED',
+        statusCode: 409,
+        message: 'El documento legal ha sido actualizado. Debes revisar la nueva versión.'
+    },
+
+    // ========================================================
+    // 11. PUBLICACIÓN DE DOCUMENTOS LEGALES
+    // ========================================================
+
+    INVALID_LEGAL_DOCUMENT_TRANSITION: {
+        code: 'INVALID_LEGAL_DOCUMENT_TRANSITION',
+        statusCode: 409,
+        message: 'La transición de estado del documento legal no está permitida.'
+    },
+
+    LEGAL_DOCUMENT_IMMUTABLE: {
+        code: 'LEGAL_DOCUMENT_IMMUTABLE',
+        statusCode: 409,
+        message: 'El contenido de un documento legal publicado no puede modificarse.'
+    },
+
+    INVALID_LEGAL_DOCUMENT_EFFECTIVE_DATE: {
+        code: 'INVALID_LEGAL_DOCUMENT_EFFECTIVE_DATE',
+        statusCode: 400,
+        message: 'La fecha de entrada en vigor del documento legal no es válida.'
+    },
+
+    // ========================================================
+    // 12. ACEPTACIONES DE DOCUMENTOS LEGALES
+    // ========================================================
+
+    LEGAL_ACCEPTANCE_REQUIRED: {
+        code: 'LEGAL_ACCEPTANCE_REQUIRED',
+        statusCode: 400,
+        message: 'Debes aceptar los documentos legales obligatorios.'
+    },
+
+    INVALID_LEGAL_ACCEPTANCE_DATA: {
+        code: 'INVALID_LEGAL_ACCEPTANCE_DATA',
+        statusCode: 400,
+        message: 'Los datos de aceptación del documento legal no son válidos.'
+    },
+
+    DUPLICATE_LEGAL_ACCEPTANCE: {
+        code: 'DUPLICATE_LEGAL_ACCEPTANCE',
+        statusCode: 400,
+        message: 'La solicitud contiene aceptaciones duplicadas del mismo documento.'
+    },
+
+    LEGAL_ACCEPTANCE_PENDING: {
+        code: 'LEGAL_ACCEPTANCE_PENDING',
+        statusCode: 403,
+        message: 'Debes aceptar los documentos legales requeridos para continuar.'
+    },
+
+    INVALID_LEGAL_DOCUMENT_REVISION: {
+        code: 'INVALID_LEGAL_DOCUMENT_REVISION',
+        statusCode: 400,
+        message: 'La revisión del documento legal no es válida.'
+    },
+
+    LEGAL_DOCUMENT_CONFLICT: {
+        code: 'LEGAL_DOCUMENT_CONFLICT',
+        statusCode: 409,
+        message: 'El documento legal ha sido modificado. Actualiza la información antes de continuar.'
+    },
 
 });

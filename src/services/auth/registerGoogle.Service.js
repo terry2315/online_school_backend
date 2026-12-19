@@ -1,19 +1,11 @@
 import mongoose from 'mongoose';
-
-import { verifyGoogleToken } from '../../utils/verifyToken.js';
-
-import { userRepository } from '../../repositories/user.repository.js';
-
-import { authIdentityRepository } from '../../repositories/authidentity.repository.js';
-
-import { validateGoogleRegistration } from '../../validators/auth/validateGoogleRegistration.js';
-
-import { generateToken } from '../../utils/generateToken.js';
-
-import { AUTH_PROVIDERS } from '../../constants/authProviders.constants.js';
-
+import { verifyGoogleToken } from '../../utils/security/verifyToken.js';
+import { userRepository } from '../../repositories/user/user.repository.js';
+import { authIdentityRepository } from '../../repositories/auth/authIdentity.repository.js';
+import { validateGoogleRegistration } from '../../validators/auth/registration/validateGoogleRegistration.js';
+import { generateToken } from '../../utils/security/generateToken.js';
+import { AUTH_PROVIDERS } from '../../constants/auth/authProviders.constants.js';
 import { createError } from '../../errors/createError.js';
-
 import { ERROR_DICTIONARY } from '../../errors/error.dictionary.js';
 
 
@@ -42,9 +34,7 @@ export const registerGoogleService = async (data) => {
         );
 
     if (existingGoogleIdentity) {
-        throw createError(
-            ERROR_DICTIONARY.GOOGLE_ACCOUNT_ALREADY_EXISTS
-        );
+        throw createError(ERROR_DICTIONARY.GOOGLE_ACCOUNT_ALREADY_EXISTS);
     }
 
     // 5. Normalizar el correo obtenido de Google.
@@ -52,9 +42,7 @@ export const registerGoogleService = async (data) => {
         typeof googleData.email !== 'string' ||
         !googleData.email.trim()
     ) {
-        throw createError(
-            ERROR_DICTIONARY.INVALID_GOOGLE_TOKEN
-        );
+        throw createError(ERROR_DICTIONARY.INVALID_GOOGLE_TOKEN);
     }
 
     const email = googleData.email.trim().toLowerCase();
@@ -63,9 +51,7 @@ export const registerGoogleService = async (data) => {
     const existingUser = await userRepository.findByEmail(email);
 
     if (existingUser) {
-        throw createError(
-            ERROR_DICTIONARY.USER_ALREADY_EXISTS
-        );
+        throw createError(ERROR_DICTIONARY.USER_ALREADY_EXISTS);
     }
 
     // 7. Validar los datos personales adicionales.

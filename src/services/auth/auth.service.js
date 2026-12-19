@@ -1,16 +1,15 @@
 import mongoose from 'mongoose';
-import { userRepository } from '../../repositories/user.repository.js';
-import { authIdentityRepository } from '../../repositories/authIdentity.repository.js';
+import { userRepository } from '../../repositories/user/user.repository.js';
+import { authIdentityRepository } from '../../repositories/auth/authIdentity.repository.js';
 import { validateCreateUser } from '../../validators/user/validateCreateUser.js';
 import { createError } from '../../errors/createError.js';
 import { ERROR_DICTIONARY } from '../../errors/error.dictionary.js';
-import { passwordHash } from '../../utils/passwordHash.js';
-import { AUTH_PROVIDERS } from '../../constants/authProviders.constants.js';
+import { passwordHash, passwordCompare } from '../../utils/security/passwordHash.js';
+import { AUTH_PROVIDERS } from '../../constants/auth/authProviders.constants.js';
 
-import { verifyGoogleToken } from '../../utils/verifyToken.js';
-import { generateToken } from '../../utils/generateToken.js';
-import { validateLogin } from '../../validators/auth/validateLogin.js';
-import { passwordCompare } from '../../utils/passwordHash.js';
+import { verifyGoogleToken } from '../../utils/security/verifyToken.js';
+import { generateToken } from '../../utils/security/generateToken.js';
+import { validateLogin } from '../../validators/auth/login/validateLogin.js';
 
 export const registerLocalService = async (data) => {
     // 1. Validar y normalizar los datos.
@@ -109,10 +108,10 @@ export const loginGoogleService = async (idToken) => {
     }
 
     // 7. Generar el token de nuestra aplicadcion
-    const accesToken = generateToken(user._id);
+    const accessToken = generateToken(user._id);
 
     // 8. Preparar una respuesta con campos permititdos
-    const userRespose = {
+    const userResponse = {
         id: user._id,
         first_name: user.first_name,
         last_name: user.last_name,
@@ -123,14 +122,15 @@ export const loginGoogleService = async (idToken) => {
 
     // 9. Retornar datos de autenticacion
     return {
-        user: userRespose,
-        accesToken,
+        user: userResponse,
+        accessToken,
         tokenType: 'Bearer'
     };
 
 };
 
 export const loginLocalService = async (data) => {
+
 
     // 1. Validar y normalizar los datos recibidos
     const validateData = validateLogin(data);
@@ -166,7 +166,7 @@ export const loginLocalService = async (data) => {
     const accessToken = generateToken(user._id);
 
     // 7. Construir respuesta publica del usuario
-    const userRespose = {
+    const userResponse = {
         id: user._id,
         first_name: user.first_name,
         last_name: user.last_name,
@@ -177,7 +177,7 @@ export const loginLocalService = async (data) => {
 
     // 8. Devolver resultado del inicio de sesion
     return {
-        user: userRespose,
+        user: userResponse,
         accessToken,
         tokenType: 'Bearer'
     };

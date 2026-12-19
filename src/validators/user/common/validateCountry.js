@@ -1,7 +1,5 @@
-import { isValidCountry } from '../../../utils/isValidCountry.js';
-
+import { isValidCountry } from '../../../utils/validation/isValidCountry.js';
 import { createError } from '../../../errors/createError.js';
-
 import { ERROR_DICTIONARY } from '../../../errors/error.dictionary.js';
 
 export const validateCountry = (country) => {

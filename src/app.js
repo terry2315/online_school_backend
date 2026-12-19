@@ -1,16 +1,18 @@
 import express from 'express';
 import cors from 'cors';
+import { corsOptions } from './config/cors.config.js';
 import path from 'node:path';
+import cookieParser from 'cookie-parser';
 
-import authRouter from './routes/auth.router.js';
+import authRouter from './routes/auth/auth.router.js';
 
-import { notFoundHandler } from './middleware/notFoundHandler.middleware.js';
-import { errorHandler } from './middleware/errorHandler.middleware.js';
+import { notFoundHandler } from './middlewares/notFoundHandler.middleware.js';
+import { errorHandler } from './middlewares/errorHandler.middleware.js';
 
 const app = express();
 
 // 1. Configurar CORS.
-app.use(cors());
+app.use(cors(corsOptions));
 
 // 2. Procesar JSON.
 app.use(express.json({ limit: '10kb' }));
@@ -27,6 +29,8 @@ app.use('/google-test.html', (req, res, next) => {
 
 // 4. Servir archivos estáticos.
 app.use(express.static(path.join(process.cwd(), 'public')));
+
+app.use(cookieParser());
 
 // 5. Ruta principal.
 app.get('/', (req, res) => {

@@ -5,13 +5,23 @@
   "license": "ISC",
   "author": "",
   "type": "module",
-  "main": "index.js",
+  "main": "src/server.js",
   "scripts": {
     "start": "node src/server.js",
-    "dev": "nodemon src/server"
+    "dev": "nodemon src/server.js",
+    "test": "npm run test:unit",
+    "test:unit": "node --test \"src/test/unit/**/*.test.js\"",
+    "test:integration": "node --import ./src/test/helpers/testDns.js --test --test-concurrency=1 \"src/test/integration/**/*.test.js\"",
+    "test:legal:unit": "node --test \"src/test/unit/legal/**/*.test.js\"",
+    "test:legal:integration": "node --import ./src/test/helpers/testDns.js --test --test-concurrency=1 \"src/test/integration/legal/**/*.test.js\"",
+    "test:legal": "npm run test:legal:unit && npm run test:legal:integration",
+    "test:all": "npm run test:unit && npm run test:integration",
+    "imports:check": "node scripts/repairImports.mjs",
+    "imports:repair": "node scripts/repairImports.mjs --apply"
   },
   "dependencies": {
     "bcrypt": "^6.0.0",
+    "cookie-parser": "^1.4.7",
     "cors": "^2.8.6",
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
@@ -19,5 +29,8 @@
     "i18n-iso-countries": "^7.14.0",
     "jsonwebtoken": "^9.0.3",
     "mongoose": "^9.12.3"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
   }
 }

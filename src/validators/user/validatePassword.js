@@ -1,8 +1,8 @@
 import { createError } from '../../errors/createError.js';
 import { ERROR_DICTIONARY } from '../../errors/error.dictionary.js';
 
-import { PASSWORD } from '../../constants/passwordLength.constant.js';
-import { REGEX } from '../../constants/regex.constants.js';
+import { PASSWORD } from '../../constants/auth/passwordLength.constants.js';
+import { REGEX } from '../../constants/common/regex.constants.js';
 
 export const validatePassword = (password) => {
 

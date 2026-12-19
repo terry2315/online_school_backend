@@ -1,0 +1,17 @@
+// ========================================
+// LEGAL DOCUMENT TYPES
+// ========================================
+
+// Definir los tipos de documentos que nuestra plataforma podrá gestionar.
+export const LEGAL_DOCUMENT_TYPES = Object.freeze({
+    TERMS_AND_CONDITIONS: 'TERMS_AND_CONDITIONS',
+    PRIVACY_POLICY: 'PRIVACY_POLICY',
+    COURSE_PURCHASE_TERMS: 'COURSE_PURCHASE_TERMS',
+    SUBSCRIPTION_TERMS: 'SUBSCRIPTION_TERMS',
+    REFUND_POLICY: 'REFUND_POLICY',
+    COMMUNITY_GUIDELINES: 'COMMUNITY_GUIDELINES',
+    CONTENT_USAGE_TERMS: 'CONTENT_USAGE_TERMS',
+    LIVE_CLASS_TERMS: 'LIVE_CLASS_TERMS',
+    INSTRUCTOR_AGREEMENT: 'INSTRUCTOR_AGREEMENT',
+    COOKIE_POLICY: 'COOKIE_POLICY',
+});

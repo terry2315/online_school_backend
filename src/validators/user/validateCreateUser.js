@@ -1,12 +1,12 @@
-import { REGEX } from '../../constants/regex.constants.js';
-import { PASSWORD } from '../../constants/passwordLength.constant.js';
+import { REGEX } from '../../constants/common/regex.constants.js';
+import { PASSWORD } from '../../constants/auth/passwordLength.constants.js';
 import { ERROR_DICTIONARY } from '../../errors/error.dictionary.js';
 import { createError } from '../../errors/createError.js';
 import { createFieldError } from '../../errors/createFieldError.js';
-import { validateBirthDate } from '../validateBirthDate.js';
-import { requiredFields } from './common/requiredFilds.js';
+import { validateBirthDate } from '../../validators/common/validateBirthDate.js';
+import { requiredFields } from './common/requiredFields.js';
 import { validatePassword } from './validatePassword.js';
-import { calculateAge } from '../../utils/calculateAge.js';
+import { calculateAge } from '../../utils/date/calculateAge.js';
 import { validateCountry } from './common/validateCountry.js';
 
 // Normalizar cadenas de texto.
